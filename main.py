@@ -126,7 +126,7 @@ def on_batch(state, batch):
         probe_sym = "SOL" if "SOL" in _SYMBOL_HISTORY else (scores[0][1] if scores else None)
         if probe_sym and state.weight_room(probe_sym) > 10_000_000:
             notional = min(15_000_000, avail_cash // 3, state.weight_room(probe_sym))
-            min_not = state.hello["fees"]["min_notional_quote_units"]
+            min_not = int(state.hello["fees"]["min_notional_quote_units"])
             if notional >= min_not:
                 orders.append({
                     "side": "buy",
@@ -157,7 +157,7 @@ def on_batch(state, batch):
         weight_room = state.weight_room(sym)
         target_notional = equity * max_weight_bps // 10000
         notional = min(target_notional, avail_cash * 90 // 100, weight_room * 90 // 100)
-        min_not = state.hello["fees"]["min_notional_quote_units"]
+        min_not = int(state.hello["fees"]["min_notional_quote_units"])
 
         if notional < min_not:
             continue
