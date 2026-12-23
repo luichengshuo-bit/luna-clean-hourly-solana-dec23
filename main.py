@@ -151,11 +151,11 @@ def on_batch(state, batch):
             break
         if sym in state.positions:
             continue
-        if is_bear and r3 < -0.035 and scores[0][1] != sym:
+        if avg_univ_ret < 0.002 or r3 <= 0.004 or score <= 0.08:
             continue
 
         weight_room = state.weight_room(sym)
-        target_notional = equity * max_weight_bps // 10000
+        target_notional = equity * min(max_weight_bps, 1500) // 10000
         notional = min(target_notional, avail_cash * 90 // 100, weight_room * 90 // 100)
         min_not = int(state.hello["fees"]["min_notional_quote_units"])
 
