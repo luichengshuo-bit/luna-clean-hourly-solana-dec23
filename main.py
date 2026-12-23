@@ -39,11 +39,11 @@ def on_batch(state, batch):
         if sym in _SYMBOL_HISTORY:
             _SYMBOL_HISTORY[sym].append({
                 "t": int(bar["t"]),
-                "o": int(bar["o"]),
-                "h": int(bar["h"]),
-                "l": int(bar["l"]),
-                "c": int(bar["c"]),
-                "v": int(bar["v"])
+                "o": int(bar.get("o") or 0),
+                "h": int(bar.get("h") or 0),
+                "l": int(bar.get("l") or 0),
+                "c": int(bar.get("c") or 0),
+                "v": int(bar.get("v") or 0)
             })
             if len(_SYMBOL_HISTORY[sym]) > 60:
                 _SYMBOL_HISTORY[sym].pop(0)
